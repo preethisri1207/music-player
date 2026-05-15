@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora — Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-name">Aurora</span>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-wrap-inner">
+          <span class="search-icon">⌕</span>
+          <input
+            class="search-input"
+            type="text"
+            placeholder="Search tracks, artists…"
+            id="searchInput"
+          >
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Discover</div>
+        <div class="nav-item active" data-view="home">
+          <span class="nav-icon">⊞</span> Home
+        </div>
+        <div class="nav-item" data-view="trending">
+          <span class="nav-icon">↑</span> Trending
+        </div>
+        <div class="nav-item" data-view="liked">
+          <span class="nav-icon">♡</span> Liked Songs
+        </div>
+        <div class="nav-item" data-view="recent">
+          <span class="nav-icon">◷</span> Recently Played
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-label">Your Library</div>
+      </div>
+
+      <div class="playlists-list" id="playlistList"></div>
+
+    </aside>
+    <!-- end .sidebar -->
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+
+      <div class="main-header">
+        <div class="main-title" id="viewTitle">Good Evening ✦</div>
+        <div class="main-actions">
+          <div class="btn-icon" title="Grid view">⊞</div>
+          <div class="btn-icon" title="Sort">⇅</div>
+        </div>
+      </div>
+
+      <!-- Featured / Hero -->
+      <div class="hero" id="heroSection">
+        <div class="hero-art" id="heroArt">🌌</div>
+        <div class="hero-info">
+          <div class="hero-tag">✦ Featured Playlist</div>
+          <div class="hero-title" id="heroTitle">Cosmic Dreams</div>
+          <div class="hero-sub"   id="heroSub">Drift into the aurora · 12 tracks</div>
+        </div>
+        <button class="hero-play" id="heroPlay">▶</button>
+      </div>
+
+      <!-- Track list -->
+      <div class="tracks-container">
+        <div class="section-header">
+          <div class="section-title" id="sectionTitle">All Tracks</div>
+          <div class="section-link" id="sortBtn">Sort by: Default ▾</div>
+        </div>
+        <div class="track-list" id="trackList"></div>
+      </div>
+
+    </main>
+    <!-- end .main -->
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <div class="right-panel">
+
+      <div class="now-playing-panel">
+        <div class="np-label">Now Playing</div>
+
+        <div class="np-art" id="npArt">🎵</div>
+        <div class="np-title"  id="npTitle">Select a track</div>
+        <div class="np-artist" id="npArtist">—</div>
+
+        <div class="np-actions">
+          <button class="np-action-btn" id="npLikeBtn"  title="Like">♡</button>
+          <button class="np-action-btn" id="npAddQueue" title="Add to queue">⊕</button>
+          <button class="np-action-btn" id="npShare"    title="Share">↗</button>
+        </div>
+
+        <div class="waveform-wrap">
+          <canvas class="waveform-canvas" id="waveCanvas"></canvas>
+          <div class="np-time">
+            <span id="npCurrent">0:00</span>
+            <span id="npTotal">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="queue-section">
+        <div class="queue-title">Up Next</div>
+        <div class="queue-list" id="queueList"></div>
+      </div>
+
+    </div>
+    <!-- end .right-panel -->
+
+  </div>
+  <!-- end .app -->
+
+  <!-- ===== PLAYER BAR ===== -->
+  <div class="player-bar">
+
+    <!-- Track info -->
+    <div class="pb-track">
+      <div class="pb-art" id="pbArt">🎵</div>
+      <div class="pb-info">
+        <div class="pb-title"  id="pbTitle">Nothing playing</div>
+        <div class="pb-artist" id="pbArtist">Select a track</div>
+      </div>
+      <button class="pb-like" id="pbLikeBtn" title="Like">♡</button>
+    </div>
+
+    <!-- Playback controls + progress -->
+    <div class="pb-controls">
+      <div class="pb-buttons">
+        <button class="ctrl-btn"  id="shuffleBtn" title="Shuffle">⇄</button>
+        <button class="ctrl-btn"  id="prevBtn"    title="Previous">⏮</button>
+        <button class="ctrl-play" id="playBtn">▶</button>
+        <button class="ctrl-btn"  id="nextBtn"    title="Next">⏭</button>
+        <button class="ctrl-btn"  id="repeatBtn"  title="Repeat">↺</button>
+      </div>
+
+      <div class="pb-progress">
+        <span class="pb-time" id="pbCurrent">0:00</span>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill" style="width: 0%">
+            <div class="progress-thumb"></div>
+          </div>
+        </div>
+        <span class="pb-time" id="pbTotal">0:00</span>
+      </div>
+    </div>
+
+    <!-- Volume -->
+    <div class="pb-volume">
+      <button class="vol-btn" id="muteBtn">🔊</button>
+      <div class="vol-track" id="volTrack">
+        <div class="vol-fill" id="volFill" style="width: 75%">
+          <div class="vol-thumb"></div>
+        </div>
+      </div>
+      <button class="eq-btn" id="eqBtn" title="Equalizer">≡</button>
+    </div>
+
+  </div>
+  <!-- end .player-bar -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
